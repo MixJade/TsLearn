@@ -47,8 +47,11 @@
                }"
                @dragstart.prevent>
             <div class="hover-actions">
+            <!--suppress SpellCheckingInspection -->
+              <!-- 不加 .left 修饰符：Vue 只把 left/middle/right 声明给鼠标事件，pointerdown 上 IDE 会报「无法识别的 modifier」，
+                   这里改成在 onHandleDown 里判 e.button === 0（等价于 .left），行为一致且不触发告警 -->
               <button class="icon-btn sort-btn" type="button" title="按住拖动可调整选项顺序"
-                      @pointerdown.left.prevent="onHandleDown(idx, $event)">
+                      @pointerdown.prevent="onHandleDown(idx, $event)">
                 <img src="/sortBtn.svg" alt="排序" draggable="false">
               </button>
               <button class="icon-btn" type="button" title="编辑选项" @click="editOpt(idx)">
@@ -62,7 +65,7 @@
               {{ opt.label }}
               <span v-if="opt.isCorrect" class="correct-tag">正确答案</span>
             </h4>
-            <span class="new-line">{{ opt.content || ocrRes }}</span>
+            <span class="new-line">{{ opt.content }}</span>
           </div>
         </TransitionGroup>
 
@@ -81,7 +84,7 @@
       <!-- 底部固定长条：保存 / 取消 -->
       <footer class="content-footer">
         <div class="footer-actions">
-          <MyBtn text="取消" type="secondary" @click="onCancel"/>
+          <MyBtn text="返回" type="secondary" @click="onCancel"/>
           <MyBtn text="保存" type="primary" @click="onSave"/>
         </div>
       </footer>
@@ -166,6 +169,7 @@ const questData = ref<ExamQuest>({
   haveImg: false,
   imgName: "",
   paperId: 0,
+  optLayout: 1,
   questAnalysis: "",
   questContent: "",
   questId: 0,
@@ -274,10 +278,10 @@ const addOpt = () => {
   openEditDialog('新选项', '', 'optionNew')
 }
 
-// 编辑选项：复用共用编辑弹窗，回填当前内容（未编辑过则回填 OCR 原文）
+// 编辑选项
 const editOpt = (idx: number) => {
   const opt = optList.value[idx]
-  openEditDialog(`选项 ${opt.label}`, opt.content || ocrRes.value, 'optionEdit', idx)
+  openEditDialog(`选项 ${opt.label}`, opt.content, 'optionEdit', idx)
 }
 
 // 删除选项：删完按新位置重排标签，避免出现 A、C、D 这类断号与重号
@@ -307,6 +311,9 @@ let dragMoved = false // 本次是否真的拖动过
 
 // 按住手柄开始拖拽
 const onHandleDown = (idx: number, e: PointerEvent) => {
+  // 只响应鼠标左键 / 主指针
+  // button：0 主键，1 中键，2 右键；isPrimary 用来忽略多指触摸里的第二根手指
+  if (e.button !== 0 || !e.isPrimary) return
   dragIdx.value = idx
   // 按下时指针还在本项上（等于没换位），先不画线，等拖到别的选项上再显示落点线
   overIdx.value = -1

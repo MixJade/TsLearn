@@ -5,9 +5,6 @@ import {QuestImgListVo} from "@/model/vo/QuestImgListVo";
 import {QuestAndOptVo} from "@/model/vo/QuestAndOptVo";
 
 
-export const reqQuestAll = (paperId: number): Promise<ExamQuest[]> =>
-    myReq.get<ExamQuest[]>(`/api/examQuest/all?paperId=${paperId}`)
-
 export const reqGetView = (questId: number): Promise<QuestAndOptVo> =>
     myReq.get<QuestAndOptVo>(`/api/examQuest/${questId}`)
 
