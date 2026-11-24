@@ -13,7 +13,7 @@
       <div class="card-label">试卷编辑</div>
     </div>
     <!-- 卡片3 -->
-    <div class="home-card" style="background-color: #1cab69">
+    <div class="home-card" style="background-color: #1cab69" @click="toView('/practicePapers')">
       <div class="card-bg" style="background-image: url('/subject.svg')"></div>
       <div class="card-label">开始刷题</div>
     </div>

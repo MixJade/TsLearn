@@ -19,6 +19,15 @@ const routes: RouteRecordRaw[] = [
     }, {
         path: '/dealQuest',
         component: () => import('@/views/dealQuest.vue')
+    }, {
+        path: '/practicePapers',
+        component: () => import('@/views/practicePapers.vue')
+    }, {
+        path: '/practiceRun',
+        component: () => import('@/views/practiceRun.vue')
+    }, {
+        path: '/practiceResult',
+        component: () => import('@/views/practiceResult.vue')
     },
 ]
 export const router = createRouter({
