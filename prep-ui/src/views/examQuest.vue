@@ -1,8 +1,7 @@
 <template>
   <div class="paper-page">
     <div class="paper-toolbar">
-      <MyBtn text="返回上级" type="secondary" @click="toBack"/>
-      <span class="paper-tip">点击题目可编辑内容与选项，悬停题目右上角可改属性 / 删除</span>
+      <span class="paper-tip">点击题目可编辑内容与选项，悬停题目右上角可进入题目 / 改属性 / 删除</span>
     </div>
 
     <article class="paper">
@@ -21,7 +20,7 @@
 
       <section v-for="item in questList" :key="item.examQuest.questId" class="quest">
         <p class="quest-line">
-          <span class="quest-title" title="点击编辑题目与选项"
+          <span class="quest-title" title="编辑题目与选项"
                 @click="enterChild(`/dealQuest?questId=${item.examQuest.questId}`)">
             <span class="quest-no">{{ item.examQuest.questNo }}.</span><span
               class="quest-text">{{ (item.examQuest.questContent || "（题目内容未录入）").trim() }}</span>
@@ -37,6 +36,11 @@
         </div>
 
         <div class="quest-actions">
+          <!--进入题目：绿底白图标，直接跳题目详情页-->
+          <button class="icon-btn" type="button" title="编辑题目与选项"
+                  @click="enterChild(`/dealQuest?questId=${item.examQuest.questId}`)">
+            <img src="/quest.svg" alt="进入">
+          </button>
           <button class="icon-btn" type="button" title="编辑题目属性"
                   @click="openUpdForm(item.examQuest)">
             <img src="/editBtn.svg" alt="编辑">
@@ -49,8 +53,11 @@
       </section>
     </article>
 
-    <!--新增题目：固定在右下角，避免打断纸面阅读-->
-    <MyBtn class="add-quest" text="＋ 新增题目" type="success" @click="openAddForm"/>
+    <!--底部操作：固定在右下角，避免打断纸面阅读-->
+    <div class="bottom-actions">
+      <MyBtn text="＋ 新增题目" type="success" @click="openAddForm"/>
+      <MyBtn text="返回上级" type="secondary" @click="toBack"/>
+    </div>
   </div>
 
   <!--添加修改的对话框-->
@@ -402,10 +409,12 @@ $ink-soft: #5f6368
   visibility: hidden
   transition: opacity 0.2s ease, visibility 0.2s ease
 
-.quest:hover .quest-actions,
-.quest:focus-within .quest-actions
-  opacity: 1
-  visibility: visible
+.quest:hover
+  background-color: #e9e9eb
+
+  .quest-actions
+    opacity: 1
+    visibility: visible
 
 .icon-btn
   width: 24px
@@ -434,9 +443,17 @@ $ink-soft: #5f6368
     -webkit-user-drag: none
     user-select: none
 
-// ========================[新增题目]============================
-.add-quest
+// ========================[底部操作]============================
+// 返回 / 新增题目固定在右下角
+.bottom-actions
   position: fixed
   right: 40px
   bottom: 32px
+  display: flex
+  align-items: center
+  gap: 8px
+  padding: 6px 10px
+  border-radius: 24px
+  background-color: rgba(255, 255, 255, 0.94)
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12)
 </style>
